@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAMILY 100 - SMANRA</title>
+
+<!-- =====================================================================
+  DAFTAR ISI (cari dengan Ctrl+F, ketik tanda ">>")
+  >> 1. PENGATURAN     : judul, nama tim, poin   (script #pengaturan)
+  >> 2. BANK SOAL      : tambah/ganti soal di sini (script #bank-soal)
+  >> 3. CSS            : tampilan
+  >> 4. HTML            : kerangka halaman
+  >> 5. MESIN GAME      : logika (jarang perlu diubah)
+====================================================================== -->
+
+<!-- >> 1. PENGATURAN ===================================================== -->
+<script id="pengaturan">
+const PENGATURAN = {
+  judul:    "FAMILY 100 - SMANRA",
+  subjudul: "Tema: Konflik Sosial",
+  tim:      ["TIM 1", "TIM 2"],
+  maxSalah: 3,                       // jumlah strike sebelum kesempatan dilempar ke tim lawan (Juklak)
+
+  // BABAK 1 & 2 (Juklak: "pertanyaan yang berbeda", poin diakumulasikan).
+  // soal: [nomor soal di questionBank]. Contoh: soal:[1] = Question 001.
+  // TODO (PANITIA): jumlah soal per babak & soal mana yang dipakai tiap pertandingan
+  //                 belum ditentukan. Untuk sementara tiap babak memakai 1 soal.
+  babak: [
+    { nama: "BABAK 1", soal: [1] },
+    { nama: "BABAK 2", soal: [2] }
+  ]
+  // TODO (PANITIA): BABAK 3 (BONUS) belum dibuat engine-nya. Data tersedia di bonusQuestions.
+  // TODO (PANITIA): format penyisihan / semifinal / final / pembagian kelas belum diberikan.
+};
+</script>
+
+<!-- >> 2. BANK SOAL ======================================================
+  Edit HANYA teks di dalam tanda kutip dan angka points. Jangan ubah kurung/koma.
+  - question : pertanyaan yang tampil
+  - answers  : 7 jawaban, urut dari survei 1 (terbesar) sampai 7
+  - text     : jawaban yang tampil | points : nilai poin jawaban itu
+  - keywords : (OPSIONAL) kata kunci pencocokan otomatis, pisahkan koma.
+               Contoh: { text: "Mediasi", points: 80, keywords: "mediasi, mediator" }
+               Jika tidak ditulis, teks jawaban dipakai sebagai kata kunci.
+  Cari soal: Ctrl+F lalu ketik "Question 045" (ganti nomornya).
+====================================================================== -->
+<script id="bank-soal">
+// ==================================================
+// BANK SOAL FAMILY 100
+// TOTAL: 110 SOAL
+// ==================================================
+const questionBank = [
+
+  // ---------- Question 001 ----------
+  {
+    question: "DUMMY QUESTION 001",
+    answers: [
+      { text: "DUMMY ANSWER 001-A", points: 100 },
+      { text: "DUMMY ANSWER 001-B", points: 80 },
+      { text: "DUMMY ANSWER 001-C", points: 60 },
+      { text: "DUMMY ANSWER 001-D", points: 40 },
+      { text: "DUMMY ANSWER 001-E", points: 30 },
+      { text: "DUMMY ANSWER 001-F", points: 20 },
+      { text: "DUMMY ANSWER 001-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 002 ----------
+  {
+    question: "DUMMY QUESTION 002",
+    answers: [
+      { text: "DUMMY ANSWER 002-A", points: 100 },
+      { text: "DUMMY ANSWER 002-B", points: 80 },
+      { text: "DUMMY ANSWER 002-C", points: 60 },
+      { text: "DUMMY ANSWER 002-D", points: 40 },
+      { text: "DUMMY ANSWER 002-E", points: 30 },
+      { text: "DUMMY ANSWER 002-F", points: 20 },
+      { text: "DUMMY ANSWER 002-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 003 ----------
+  {
+    question: "DUMMY QUESTION 003",
+    answers: [
+      { text: "DUMMY ANSWER 003-A", points: 100 },
+      { text: "DUMMY ANSWER 003-B", points: 80 },
+      { text: "DUMMY ANSWER 003-C", points: 60 },
+      { text: "DUMMY ANSWER 003-D", points: 40 },
+      { text: "DUMMY ANSWER 003-E", points: 30 },
+      { text: "DUMMY ANSWER 003-F", points: 20 },
+      { text: "DUMMY ANSWER 003-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 004 ----------
+  {
+    question: "DUMMY QUESTION 004",
+    answers: [
+      { text: "DUMMY ANSWER 004-A", points: 100 },
+      { text: "DUMMY ANSWER 004-B", points: 80 },
+      { text: "DUMMY ANSWER 004-C", points: 60 },
+      { text: "DUMMY ANSWER 004-D", points: 40 },
+      { text: "DUMMY ANSWER 004-E", points: 30 },
+      { text: "DUMMY ANSWER 004-F", points: 20 },
+      { text: "DUMMY ANSWER 004-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 005 ----------
+  {
+    question: "DUMMY QUESTION 005",
+    answers: [
+      { text: "DUMMY ANSWER 005-A", points: 100 },
+      { text: "DUMMY ANSWER 005-B", points: 80 },
+      { text: "DUMMY ANSWER 005-C", points: 60 },
+      { text: "DUMMY ANSWER 005-D", points: 40 },
+      { text: "DUMMY ANSWER 005-E", points: 30 },
+      { text: "DUMMY ANSWER 005-F", points: 20 },
+      { text: "DUMMY ANSWER 005-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 006 ----------
+  {
+    question: "DUMMY QUESTION 006",
+    answers: [
+      { text: "DUMMY ANSWER 006-A", points: 100 },
+      { text: "DUMMY ANSWER 006-B", points: 80 },
+      { text: "DUMMY ANSWER 006-C", points: 60 },
+      { text: "DUMMY ANSWER 006-D", points: 40 },
+      { text: "DUMMY ANSWER 006-E", points: 30 },
+      { text: "DUMMY ANSWER 006-F", points: 20 },
+      { text: "DUMMY ANSWER 006-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 007 ----------
+  {
+    question: "DUMMY QUESTION 007",
+    answers: [
+      { text: "DUMMY ANSWER 007-A", points: 100 },
+      { text: "DUMMY ANSWER 007-B", points: 80 },
+      { text: "DUMMY ANSWER 007-C", points: 60 },
+      { text: "DUMMY ANSWER 007-D", points: 40 },
+      { text: "DUMMY ANSWER 007-E", points: 30 },
+      { text: "DUMMY ANSWER 007-F", points: 20 },
+      { text: "DUMMY ANSWER 007-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 008 ----------
+  {
+    question: "DUMMY QUESTION 008",
+    answers: [
+      { text: "DUMMY ANSWER 008-A", points: 100 },
+      { text: "DUMMY ANSWER 008-B", points: 80 },
+      { text: "DUMMY ANSWER 008-C", points: 60 },
+      { text: "DUMMY ANSWER 008-D", points: 40 },
+      { text: "DUMMY ANSWER 008-E", points: 30 },
+      { text: "DUMMY ANSWER 008-F", points: 20 },
+      { text: "DUMMY ANSWER 008-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 009 ----------
+  {
+    question: "DUMMY QUESTION 009",
+    answers: [
+      { text: "DUMMY ANSWER 009-A", points: 100 },
+      { text: "DUMMY ANSWER 009-B", points: 80 },
+      { text: "DUMMY ANSWER 009-C", points: 60 },
+      { text: "DUMMY ANSWER 009-D", points: 40 },
+      { text: "DUMMY ANSWER 009-E", points: 30 },
+      { text: "DUMMY ANSWER 009-F", points: 20 },
+      { text: "DUMMY ANSWER 009-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 010 ----------
+  {
+    question: "DUMMY QUESTION 010",
+    answers: [
+      { text: "DUMMY ANSWER 010-A", points: 100 },
+      { text: "DUMMY ANSWER 010-B", points: 80 },
+      { text: "DUMMY ANSWER 010-C", points: 60 },
+      { text: "DUMMY ANSWER 010-D", points: 40 },
+      { text: "DUMMY ANSWER 010-E", points: 30 },
+      { text: "DUMMY ANSWER 010-F", points: 20 },
+      { text: "DUMMY ANSWER 010-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 011 ----------
+  {
+    question: "DUMMY QUESTION 011",
+    answers: [
+      { text: "DUMMY ANSWER 011-A", points: 100 },
+      { text: "DUMMY ANSWER 011-B", points: 80 },
+      { text: "DUMMY ANSWER 011-C", points: 60 },
+      { text: "DUMMY ANSWER 011-D", points: 40 },
+      { text: "DUMMY ANSWER 011-E", points: 30 },
+      { text: "DUMMY ANSWER 011-F", points: 20 },
+      { text: "DUMMY ANSWER 011-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 012 ----------
+  {
+    question: "DUMMY QUESTION 012",
+    answers: [
+      { text: "DUMMY ANSWER 012-A", points: 100 },
+      { text: "DUMMY ANSWER 012-B", points: 80 },
+      { text: "DUMMY ANSWER 012-C", points: 60 },
+      { text: "DUMMY ANSWER 012-D", points: 40 },
+      { text: "DUMMY ANSWER 012-E", points: 30 },
+      { text: "DUMMY ANSWER 012-F", points: 20 },
+      { text: "DUMMY ANSWER 012-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 013 ----------
+  {
+    question: "DUMMY QUESTION 013",
+    answers: [
+      { text: "DUMMY ANSWER 013-A", points: 100 },
+      { text: "DUMMY ANSWER 013-B", points: 80 },
+      { text: "DUMMY ANSWER 013-C", points: 60 },
+      { text: "DUMMY ANSWER 013-D", points: 40 },
+      { text: "DUMMY ANSWER 013-E", points: 30 },
+      { text: "DUMMY ANSWER 013-F", points: 20 },
+      { text: "DUMMY ANSWER 013-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 014 ----------
+  {
+    question: "DUMMY QUESTION 014",
+    answers: [
+      { text: "DUMMY ANSWER 014-A", points: 100 },
+      { text: "DUMMY ANSWER 014-B", points: 80 },
+      { text: "DUMMY ANSWER 014-C", points: 60 },
+      { text: "DUMMY ANSWER 014-D", points: 40 },
+      { text: "DUMMY ANSWER 014-E", points: 30 },
+      { text: "DUMMY ANSWER 014-F", points: 20 },
+      { text: "DUMMY ANSWER 014-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 015 ----------
+  {
+    question: "DUMMY QUESTION 015",
+    answers: [
+      { text: "DUMMY ANSWER 015-A", points: 100 },
+      { text: "DUMMY ANSWER 015-B", points: 80 },
+      { text: "DUMMY ANSWER 015-C", points: 60 },
+      { text: "DUMMY ANSWER 015-D", points: 40 },
+      { text: "DUMMY ANSWER 015-E", points: 30 },
+      { text: "DUMMY ANSWER 015-F", points: 20 },
+      { text: "DUMMY ANSWER 015-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 016 ----------
+  {
+    question: "DUMMY QUESTION 016",
+    answers: [
+      { text: "DUMMY ANSWER 016-A", points: 100 },
+      { text: "DUMMY ANSWER 016-B", points: 80 },
+      { text: "DUMMY ANSWER 016-C", points: 60 },
+      { text: "DUMMY ANSWER 016-D", points: 40 },
+      { text: "DUMMY ANSWER 016-E", points: 30 },
+      { text: "DUMMY ANSWER 016-F", points: 20 },
+      { text: "DUMMY ANSWER 016-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 017 ----------
+  {
+    question: "DUMMY QUESTION 017",
+    answers: [
+      { text: "DUMMY ANSWER 017-A", points: 100 },
+      { text: "DUMMY ANSWER 017-B", points: 80 },
+      { text: "DUMMY ANSWER 017-C", points: 60 },
+      { text: "DUMMY ANSWER 017-D", points: 40 },
+      { text: "DUMMY ANSWER 017-E", points: 30 },
+      { text: "DUMMY ANSWER 017-F", points: 20 },
+      { text: "DUMMY ANSWER 017-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 018 ----------
+  {
+    question: "DUMMY QUESTION 018",
+    answers: [
+      { text: "DUMMY ANSWER 018-A", points: 100 },
+      { text: "DUMMY ANSWER 018-B", points: 80 },
+      { text: "DUMMY ANSWER 018-C", points: 60 },
+      { text: "DUMMY ANSWER 018-D", points: 40 },
+      { text: "DUMMY ANSWER 018-E", points: 30 },
+      { text: "DUMMY ANSWER 018-F", points: 20 },
+      { text: "DUMMY ANSWER 018-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 019 ----------
+  {
+    question: "DUMMY QUESTION 019",
+    answers: [
+      { text: "DUMMY ANSWER 019-A", points: 100 },
+      { text: "DUMMY ANSWER 019-B", points: 80 },
+      { text: "DUMMY ANSWER 019-C", points: 60 },
+      { text: "DUMMY ANSWER 019-D", points: 40 },
+      { text: "DUMMY ANSWER 019-E", points: 30 },
+      { text: "DUMMY ANSWER 019-F", points: 20 },
+      { text: "DUMMY ANSWER 019-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 020 ----------
+  {
+    question: "DUMMY QUESTION 020",
+    answers: [
+      { text: "DUMMY ANSWER 020-A", points: 100 },
+      { text: "DUMMY ANSWER 020-B", points: 80 },
+      { text: "DUMMY ANSWER 020-C", points: 60 },
+      { text: "DUMMY ANSWER 020-D", points: 40 },
+      { text: "DUMMY ANSWER 020-E", points: 30 },
+      { text: "DUMMY ANSWER 020-F", points: 20 },
+      { text: "DUMMY ANSWER 020-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 021 ----------
+  {
+    question: "DUMMY QUESTION 021",
+    answers: [
+      { text: "DUMMY ANSWER 021-A", points: 100 },
+      { text: "DUMMY ANSWER 021-B", points: 80 },
+      { text: "DUMMY ANSWER 021-C", points: 60 },
+      { text: "DUMMY ANSWER 021-D", points: 40 },
+      { text: "DUMMY ANSWER 021-E", points: 30 },
+      { text: "DUMMY ANSWER 021-F", points: 20 },
+      { text: "DUMMY ANSWER 021-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 022 ----------
+  {
+    question: "DUMMY QUESTION 022",
+    answers: [
+      { text: "DUMMY ANSWER 022-A", points: 100 },
+      { text: "DUMMY ANSWER 022-B", points: 80 },
+      { text: "DUMMY ANSWER 022-C", points: 60 },
+      { text: "DUMMY ANSWER 022-D", points: 40 },
+      { text: "DUMMY ANSWER 022-E", points: 30 },
+      { text: "DUMMY ANSWER 022-F", points: 20 },
+      { text: "DUMMY ANSWER 022-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 023 ----------
+  {
+    question: "DUMMY QUESTION 023",
+    answers: [
+      { text: "DUMMY ANSWER 023-A", points: 100 },
+      { text: "DUMMY ANSWER 023-B", points: 80 },
+      { text: "DUMMY ANSWER 023-C", points: 60 },
+      { text: "DUMMY ANSWER 023-D", points: 40 },
+      { text: "DUMMY ANSWER 023-E", points: 30 },
+      { text: "DUMMY ANSWER 023-F", points: 20 },
+      { text: "DUMMY ANSWER 023-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 024 ----------
+  {
+    question: "DUMMY QUESTION 024",
+    answers: [
+      { text: "DUMMY ANSWER 024-A", points: 100 },
+      { text: "DUMMY ANSWER 024-B", points: 80 },
+      { text: "DUMMY ANSWER 024-C", points: 60 },
+      { text: "DUMMY ANSWER 024-D", points: 40 },
+      { text: "DUMMY ANSWER 024-E", points: 30 },
+      { text: "DUMMY ANSWER 024-F", points: 20 },
+      { text: "DUMMY ANSWER 024-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 025 ----------
+  {
+    question: "DUMMY QUESTION 025",
+    answers: [
+      { text: "DUMMY ANSWER 025-A", points: 100 },
+      { text: "DUMMY ANSWER 025-B", points: 80 },
+      { text: "DUMMY ANSWER 025-C", points: 60 },
+      { text: "DUMMY ANSWER 025-D", points: 40 },
+      { text: "DUMMY ANSWER 025-E", points: 30 },
+      { text: "DUMMY ANSWER 025-F", points: 20 },
+      { text: "DUMMY ANSWER 025-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 026 ----------
+  {
+    question: "DUMMY QUESTION 026",
+    answers: [
+      { text: "DUMMY ANSWER 026-A", points: 100 },
+      { text: "DUMMY ANSWER 026-B", points: 80 },
+      { text: "DUMMY ANSWER 026-C", points: 60 },
+      { text: "DUMMY ANSWER 026-D", points: 40 },
+      { text: "DUMMY ANSWER 026-E", points: 30 },
+      { text: "DUMMY ANSWER 026-F", points: 20 },
+      { text: "DUMMY ANSWER 026-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 027 ----------
+  {
+    question: "DUMMY QUESTION 027",
+    answers: [
+      { text: "DUMMY ANSWER 027-A", points: 100 },
+      { text: "DUMMY ANSWER 027-B", points: 80 },
+      { text: "DUMMY ANSWER 027-C", points: 60 },
+      { text: "DUMMY ANSWER 027-D", points: 40 },
+      { text: "DUMMY ANSWER 027-E", points: 30 },
+      { text: "DUMMY ANSWER 027-F", points: 20 },
+      { text: "DUMMY ANSWER 027-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 028 ----------
+  {
+    question: "DUMMY QUESTION 028",
+    answers: [
+      { text: "DUMMY ANSWER 028-A", points: 100 },
+      { text: "DUMMY ANSWER 028-B", points: 80 },
+      { text: "DUMMY ANSWER 028-C", points: 60 },
+      { text: "DUMMY ANSWER 028-D", points: 40 },
+      { text: "DUMMY ANSWER 028-E", points: 30 },
+      { text: "DUMMY ANSWER 028-F", points: 20 },
+      { text: "DUMMY ANSWER 028-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 029 ----------
+  {
+    question: "DUMMY QUESTION 029",
+    answers: [
+      { text: "DUMMY ANSWER 029-A", points: 100 },
+      { text: "DUMMY ANSWER 029-B", points: 80 },
+      { text: "DUMMY ANSWER 029-C", points: 60 },
+      { text: "DUMMY ANSWER 029-D", points: 40 },
+      { text: "DUMMY ANSWER 029-E", points: 30 },
+      { text: "DUMMY ANSWER 029-F", points: 20 },
+      { text: "DUMMY ANSWER 029-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 030 ----------
+  {
+    question: "DUMMY QUESTION 030",
+    answers: [
+      { text: "DUMMY ANSWER 030-A", points: 100 },
+      { text: "DUMMY ANSWER 030-B", points: 80 },
+      { text: "DUMMY ANSWER 030-C", points: 60 },
+      { text: "DUMMY ANSWER 030-D", points: 40 },
+      { text: "DUMMY ANSWER 030-E", points: 30 },
+      { text: "DUMMY ANSWER 030-F", points: 20 },
+      { text: "DUMMY ANSWER 030-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 031 ----------
+  {
+    question: "DUMMY QUESTION 031",
+    answers: [
+      { text: "DUMMY ANSWER 031-A", points: 100 },
+      { text: "DUMMY ANSWER 031-B", points: 80 },
+      { text: "DUMMY ANSWER 031-C", points: 60 },
+      { text: "DUMMY ANSWER 031-D", points: 40 },
+      { text: "DUMMY ANSWER 031-E", points: 30 },
+      { text: "DUMMY ANSWER 031-F", points: 20 },
+      { text: "DUMMY ANSWER 031-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 032 ----------
+  {
+    question: "DUMMY QUESTION 032",
+    answers: [
+      { text: "DUMMY ANSWER 032-A", points: 100 },
+      { text: "DUMMY ANSWER 032-B", points: 80 },
+      { text: "DUMMY ANSWER 032-C", points: 60 },
+      { text: "DUMMY ANSWER 032-D", points: 40 },
+      { text: "DUMMY ANSWER 032-E", points: 30 },
+      { text: "DUMMY ANSWER 032-F", points: 20 },
+      { text: "DUMMY ANSWER 032-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 033 ----------
+  {
+    question: "DUMMY QUESTION 033",
+    answers: [
+      { text: "DUMMY ANSWER 033-A", points: 100 },
+      { text: "DUMMY ANSWER 033-B", points: 80 },
+      { text: "DUMMY ANSWER 033-C", points: 60 },
+      { text: "DUMMY ANSWER 033-D", points: 40 },
+      { text: "DUMMY ANSWER 033-E", points: 30 },
+      { text: "DUMMY ANSWER 033-F", points: 20 },
+      { text: "DUMMY ANSWER 033-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 034 ----------
+  {
+    question: "DUMMY QUESTION 034",
+    answers: [
+      { text: "DUMMY ANSWER 034-A", points: 100 },
+      { text: "DUMMY ANSWER 034-B", points: 80 },
+      { text: "DUMMY ANSWER 034-C", points: 60 },
+      { text: "DUMMY ANSWER 034-D", points: 40 },
+      { text: "DUMMY ANSWER 034-E", points: 30 },
+      { text: "DUMMY ANSWER 034-F", points: 20 },
+      { text: "DUMMY ANSWER 034-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 035 ----------
+  {
+    question: "DUMMY QUESTION 035",
+    answers: [
+      { text: "DUMMY ANSWER 035-A", points: 100 },
+      { text: "DUMMY ANSWER 035-B", points: 80 },
+      { text: "DUMMY ANSWER 035-C", points: 60 },
+      { text: "DUMMY ANSWER 035-D", points: 40 },
+      { text: "DUMMY ANSWER 035-E", points: 30 },
+      { text: "DUMMY ANSWER 035-F", points: 20 },
+      { text: "DUMMY ANSWER 035-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 036 ----------
+  {
+    question: "DUMMY QUESTION 036",
+    answers: [
+      { text: "DUMMY ANSWER 036-A", points: 100 },
+      { text: "DUMMY ANSWER 036-B", points: 80 },
+      { text: "DUMMY ANSWER 036-C", points: 60 },
+      { text: "DUMMY ANSWER 036-D", points: 40 },
+      { text: "DUMMY ANSWER 036-E", points: 30 },
+      { text: "DUMMY ANSWER 036-F", points: 20 },
+      { text: "DUMMY ANSWER 036-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 037 ----------
+  {
+    question: "DUMMY QUESTION 037",
+    answers: [
+      { text: "DUMMY ANSWER 037-A", points: 100 },
+      { text: "DUMMY ANSWER 037-B", points: 80 },
+      { text: "DUMMY ANSWER 037-C", points: 60 },
+      { text: "DUMMY ANSWER 037-D", points: 40 },
+      { text: "DUMMY ANSWER 037-E", points: 30 },
+      { text: "DUMMY ANSWER 037-F", points: 20 },
+      { text: "DUMMY ANSWER 037-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 038 ----------
+  {
+    question: "DUMMY QUESTION 038",
+    answers: [
+      { text: "DUMMY ANSWER 038-A", points: 100 },
+      { text: "DUMMY ANSWER 038-B", points: 80 },
+      { text: "DUMMY ANSWER 038-C", points: 60 },
+      { text: "DUMMY ANSWER 038-D", points: 40 },
+      { text: "DUMMY ANSWER 038-E", points: 30 },
+      { text: "DUMMY ANSWER 038-F", points: 20 },
+      { text: "DUMMY ANSWER 038-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 039 ----------
+  {
+    question: "DUMMY QUESTION 039",
+    answers: [
+      { text: "DUMMY ANSWER 039-A", points: 100 },
+      { text: "DUMMY ANSWER 039-B", points: 80 },
+      { text: "DUMMY ANSWER 039-C", points: 60 },
+      { text: "DUMMY ANSWER 039-D", points: 40 },
+      { text: "DUMMY ANSWER 039-E", points: 30 },
+      { text: "DUMMY ANSWER 039-F", points: 20 },
+      { text: "DUMMY ANSWER 039-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 040 ----------
+  {
+    question: "DUMMY QUESTION 040",
+    answers: [
+      { text: "DUMMY ANSWER 040-A", points: 100 },
+      { text: "DUMMY ANSWER 040-B", points: 80 },
+      { text: "DUMMY ANSWER 040-C", points: 60 },
+      { text: "DUMMY ANSWER 040-D", points: 40 },
+      { text: "DUMMY ANSWER 040-E", points: 30 },
+      { text: "DUMMY ANSWER 040-F", points: 20 },
+      { text: "DUMMY ANSWER 040-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 041 ----------
+  {
+    question: "DUMMY QUESTION 041",
+    answers: [
+      { text: "DUMMY ANSWER 041-A", points: 100 },
+      { text: "DUMMY ANSWER 041-B", points: 80 },
+      { text: "DUMMY ANSWER 041-C", points: 60 },
+      { text: "DUMMY ANSWER 041-D", points: 40 },
+      { text: "DUMMY ANSWER 041-E", points: 30 },
+      { text: "DUMMY ANSWER 041-F", points: 20 },
+      { text: "DUMMY ANSWER 041-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 042 ----------
+  {
+    question: "DUMMY QUESTION 042",
+    answers: [
+      { text: "DUMMY ANSWER 042-A", points: 100 },
+      { text: "DUMMY ANSWER 042-B", points: 80 },
+      { text: "DUMMY ANSWER 042-C", points: 60 },
+      { text: "DUMMY ANSWER 042-D", points: 40 },
+      { text: "DUMMY ANSWER 042-E", points: 30 },
+      { text: "DUMMY ANSWER 042-F", points: 20 },
+      { text: "DUMMY ANSWER 042-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 043 ----------
+  {
+    question: "DUMMY QUESTION 043",
+    answers: [
+      { text: "DUMMY ANSWER 043-A", points: 100 },
+      { text: "DUMMY ANSWER 043-B", points: 80 },
+      { text: "DUMMY ANSWER 043-C", points: 60 },
+      { text: "DUMMY ANSWER 043-D", points: 40 },
+      { text: "DUMMY ANSWER 043-E", points: 30 },
+      { text: "DUMMY ANSWER 043-F", points: 20 },
+      { text: "DUMMY ANSWER 043-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 044 ----------
+  {
+    question: "DUMMY QUESTION 044",
+    answers: [
+      { text: "DUMMY ANSWER 044-A", points: 100 },
+      { text: "DUMMY ANSWER 044-B", points: 80 },
+      { text: "DUMMY ANSWER 044-C", points: 60 },
+      { text: "DUMMY ANSWER 044-D", points: 40 },
+      { text: "DUMMY ANSWER 044-E", points: 30 },
+      { text: "DUMMY ANSWER 044-F", points: 20 },
+      { text: "DUMMY ANSWER 044-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 045 ----------
+  {
+    question: "DUMMY QUESTION 045",
+    answers: [
+      { text: "DUMMY ANSWER 045-A", points: 100 },
+      { text: "DUMMY ANSWER 045-B", points: 80 },
+      { text: "DUMMY ANSWER 045-C", points: 60 },
+      { text: "DUMMY ANSWER 045-D", points: 40 },
+      { text: "DUMMY ANSWER 045-E", points: 30 },
+      { text: "DUMMY ANSWER 045-F", points: 20 },
+      { text: "DUMMY ANSWER 045-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 046 ----------
+  {
+    question: "DUMMY QUESTION 046",
+    answers: [
+      { text: "DUMMY ANSWER 046-A", points: 100 },
+      { text: "DUMMY ANSWER 046-B", points: 80 },
+      { text: "DUMMY ANSWER 046-C", points: 60 },
+      { text: "DUMMY ANSWER 046-D", points: 40 },
+      { text: "DUMMY ANSWER 046-E", points: 30 },
+      { text: "DUMMY ANSWER 046-F", points: 20 },
+      { text: "DUMMY ANSWER 046-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 047 ----------
+  {
+    question: "DUMMY QUESTION 047",
+    answers: [
+      { text: "DUMMY ANSWER 047-A", points: 100 },
+      { text: "DUMMY ANSWER 047-B", points: 80 },
+      { text: "DUMMY ANSWER 047-C", points: 60 },
+      { text: "DUMMY ANSWER 047-D", points: 40 },
+      { text: "DUMMY ANSWER 047-E", points: 30 },
+      { text: "DUMMY ANSWER 047-F", points: 20 },
+      { text: "DUMMY ANSWER 047-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 048 ----------
+  {
+    question: "DUMMY QUESTION 048",
+    answers: [
+      { text: "DUMMY ANSWER 048-A", points: 100 },
+      { text: "DUMMY ANSWER 048-B", points: 80 },
+      { text: "DUMMY ANSWER 048-C", points: 60 },
+      { text: "DUMMY ANSWER 048-D", points: 40 },
+      { text: "DUMMY ANSWER 048-E", points: 30 },
+      { text: "DUMMY ANSWER 048-F", points: 20 },
+      { text: "DUMMY ANSWER 048-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 049 ----------
+  {
+    question: "DUMMY QUESTION 049",
+    answers: [
+      { text: "DUMMY ANSWER 049-A", points: 100 },
+      { text: "DUMMY ANSWER 049-B", points: 80 },
+      { text: "DUMMY ANSWER 049-C", points: 60 },
+      { text: "DUMMY ANSWER 049-D", points: 40 },
+      { text: "DUMMY ANSWER 049-E", points: 30 },
+      { text: "DUMMY ANSWER 049-F", points: 20 },
+      { text: "DUMMY ANSWER 049-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 050 ----------
+  {
+    question: "DUMMY QUESTION 050",
+    answers: [
+      { text: "DUMMY ANSWER 050-A", points: 100 },
+      { text: "DUMMY ANSWER 050-B", points: 80 },
+      { text: "DUMMY ANSWER 050-C", points: 60 },
+      { text: "DUMMY ANSWER 050-D", points: 40 },
+      { text: "DUMMY ANSWER 050-E", points: 30 },
+      { text: "DUMMY ANSWER 050-F", points: 20 },
+      { text: "DUMMY ANSWER 050-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 051 ----------
+  {
+    question: "DUMMY QUESTION 051",
+    answers: [
+      { text: "DUMMY ANSWER 051-A", points: 100 },
+      { text: "DUMMY ANSWER 051-B", points: 80 },
+      { text: "DUMMY ANSWER 051-C", points: 60 },
+      { text: "DUMMY ANSWER 051-D", points: 40 },
+      { text: "DUMMY ANSWER 051-E", points: 30 },
+      { text: "DUMMY ANSWER 051-F", points: 20 },
+      { text: "DUMMY ANSWER 051-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 052 ----------
+  {
+    question: "DUMMY QUESTION 052",
+    answers: [
+      { text: "DUMMY ANSWER 052-A", points: 100 },
+      { text: "DUMMY ANSWER 052-B", points: 80 },
+      { text: "DUMMY ANSWER 052-C", points: 60 },
+      { text: "DUMMY ANSWER 052-D", points: 40 },
+      { text: "DUMMY ANSWER 052-E", points: 30 },
+      { text: "DUMMY ANSWER 052-F", points: 20 },
+      { text: "DUMMY ANSWER 052-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 053 ----------
+  {
+    question: "DUMMY QUESTION 053",
+    answers: [
+      { text: "DUMMY ANSWER 053-A", points: 100 },
+      { text: "DUMMY ANSWER 053-B", points: 80 },
+      { text: "DUMMY ANSWER 053-C", points: 60 },
+      { text: "DUMMY ANSWER 053-D", points: 40 },
+      { text: "DUMMY ANSWER 053-E", points: 30 },
+      { text: "DUMMY ANSWER 053-F", points: 20 },
+      { text: "DUMMY ANSWER 053-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 054 ----------
+  {
+    question: "DUMMY QUESTION 054",
+    answers: [
+      { text: "DUMMY ANSWER 054-A", points: 100 },
+      { text: "DUMMY ANSWER 054-B", points: 80 },
+      { text: "DUMMY ANSWER 054-C", points: 60 },
+      { text: "DUMMY ANSWER 054-D", points: 40 },
+      { text: "DUMMY ANSWER 054-E", points: 30 },
+      { text: "DUMMY ANSWER 054-F", points: 20 },
+      { text: "DUMMY ANSWER 054-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 055 ----------
+  {
+    question: "DUMMY QUESTION 055",
+    answers: [
+      { text: "DUMMY ANSWER 055-A", points: 100 },
+      { text: "DUMMY ANSWER 055-B", points: 80 },
+      { text: "DUMMY ANSWER 055-C", points: 60 },
+      { text: "DUMMY ANSWER 055-D", points: 40 },
+      { text: "DUMMY ANSWER 055-E", points: 30 },
+      { text: "DUMMY ANSWER 055-F", points: 20 },
+      { text: "DUMMY ANSWER 055-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 056 ----------
+  {
+    question: "DUMMY QUESTION 056",
+    answers: [
+      { text: "DUMMY ANSWER 056-A", points: 100 },
+      { text: "DUMMY ANSWER 056-B", points: 80 },
+      { text: "DUMMY ANSWER 056-C", points: 60 },
+      { text: "DUMMY ANSWER 056-D", points: 40 },
+      { text: "DUMMY ANSWER 056-E", points: 30 },
+      { text: "DUMMY ANSWER 056-F", points: 20 },
+      { text: "DUMMY ANSWER 056-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 057 ----------
+  {
+    question: "DUMMY QUESTION 057",
+    answers: [
+      { text: "DUMMY ANSWER 057-A", points: 100 },
+      { text: "DUMMY ANSWER 057-B", points: 80 },
+      { text: "DUMMY ANSWER 057-C", points: 60 },
+      { text: "DUMMY ANSWER 057-D", points: 40 },
+      { text: "DUMMY ANSWER 057-E", points: 30 },
+      { text: "DUMMY ANSWER 057-F", points: 20 },
+      { text: "DUMMY ANSWER 057-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 058 ----------
+  {
+    question: "DUMMY QUESTION 058",
+    answers: [
+      { text: "DUMMY ANSWER 058-A", points: 100 },
+      { text: "DUMMY ANSWER 058-B", points: 80 },
+      { text: "DUMMY ANSWER 058-C", points: 60 },
+      { text: "DUMMY ANSWER 058-D", points: 40 },
+      { text: "DUMMY ANSWER 058-E", points: 30 },
+      { text: "DUMMY ANSWER 058-F", points: 20 },
+      { text: "DUMMY ANSWER 058-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 059 ----------
+  {
+    question: "DUMMY QUESTION 059",
+    answers: [
+      { text: "DUMMY ANSWER 059-A", points: 100 },
+      { text: "DUMMY ANSWER 059-B", points: 80 },
+      { text: "DUMMY ANSWER 059-C", points: 60 },
+      { text: "DUMMY ANSWER 059-D", points: 40 },
+      { text: "DUMMY ANSWER 059-E", points: 30 },
+      { text: "DUMMY ANSWER 059-F", points: 20 },
+      { text: "DUMMY ANSWER 059-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 060 ----------
+  {
+    question: "DUMMY QUESTION 060",
+    answers: [
+      { text: "DUMMY ANSWER 060-A", points: 100 },
+      { text: "DUMMY ANSWER 060-B", points: 80 },
+      { text: "DUMMY ANSWER 060-C", points: 60 },
+      { text: "DUMMY ANSWER 060-D", points: 40 },
+      { text: "DUMMY ANSWER 060-E", points: 30 },
+      { text: "DUMMY ANSWER 060-F", points: 20 },
+      { text: "DUMMY ANSWER 060-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 061 ----------
+  {
+    question: "DUMMY QUESTION 061",
+    answers: [
+      { text: "DUMMY ANSWER 061-A", points: 100 },
+      { text: "DUMMY ANSWER 061-B", points: 80 },
+      { text: "DUMMY ANSWER 061-C", points: 60 },
+      { text: "DUMMY ANSWER 061-D", points: 40 },
+      { text: "DUMMY ANSWER 061-E", points: 30 },
+      { text: "DUMMY ANSWER 061-F", points: 20 },
+      { text: "DUMMY ANSWER 061-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 062 ----------
+  {
+    question: "DUMMY QUESTION 062",
+    answers: [
+      { text: "DUMMY ANSWER 062-A", points: 100 },
+      { text: "DUMMY ANSWER 062-B", points: 80 },
+      { text: "DUMMY ANSWER 062-C", points: 60 },
+      { text: "DUMMY ANSWER 062-D", points: 40 },
+      { text: "DUMMY ANSWER 062-E", points: 30 },
+      { text: "DUMMY ANSWER 062-F", points: 20 },
+      { text: "DUMMY ANSWER 062-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 063 ----------
+  {
+    question: "DUMMY QUESTION 063",
+    answers: [
+      { text: "DUMMY ANSWER 063-A", points: 100 },
+      { text: "DUMMY ANSWER 063-B", points: 80 },
+      { text: "DUMMY ANSWER 063-C", points: 60 },
+      { text: "DUMMY ANSWER 063-D", points: 40 },
+      { text: "DUMMY ANSWER 063-E", points: 30 },
+      { text: "DUMMY ANSWER 063-F", points: 20 },
+      { text: "DUMMY ANSWER 063-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 064 ----------
+  {
+    question: "DUMMY QUESTION 064",
+    answers: [
+      { text: "DUMMY ANSWER 064-A", points: 100 },
+      { text: "DUMMY ANSWER 064-B", points: 80 },
+      { text: "DUMMY ANSWER 064-C", points: 60 },
+      { text: "DUMMY ANSWER 064-D", points: 40 },
+      { text: "DUMMY ANSWER 064-E", points: 30 },
+      { text: "DUMMY ANSWER 064-F", points: 20 },
+      { text: "DUMMY ANSWER 064-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 065 ----------
+  {
+    question: "DUMMY QUESTION 065",
+    answers: [
+      { text: "DUMMY ANSWER 065-A", points: 100 },
+      { text: "DUMMY ANSWER 065-B", points: 80 },
+      { text: "DUMMY ANSWER 065-C", points: 60 },
+      { text: "DUMMY ANSWER 065-D", points: 40 },
+      { text: "DUMMY ANSWER 065-E", points: 30 },
+      { text: "DUMMY ANSWER 065-F", points: 20 },
+      { text: "DUMMY ANSWER 065-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 066 ----------
+  {
+    question: "DUMMY QUESTION 066",
+    answers: [
+      { text: "DUMMY ANSWER 066-A", points: 100 },
+      { text: "DUMMY ANSWER 066-B", points: 80 },
+      { text: "DUMMY ANSWER 066-C", points: 60 },
+      { text: "DUMMY ANSWER 066-D", points: 40 },
+      { text: "DUMMY ANSWER 066-E", points: 30 },
+      { text: "DUMMY ANSWER 066-F", points: 20 },
+      { text: "DUMMY ANSWER 066-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 067 ----------
+  {
+    question: "DUMMY QUESTION 067",
+    answers: [
+      { text: "DUMMY ANSWER 067-A", points: 100 },
+      { text: "DUMMY ANSWER 067-B", points: 80 },
+      { text: "DUMMY ANSWER 067-C", points: 60 },
+      { text: "DUMMY ANSWER 067-D", points: 40 },
+      { text: "DUMMY ANSWER 067-E", points: 30 },
+      { text: "DUMMY ANSWER 067-F", points: 20 },
+      { text: "DUMMY ANSWER 067-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 068 ----------
+  {
+    question: "DUMMY QUESTION 068",
+    answers: [
+      { text: "DUMMY ANSWER 068-A", points: 100 },
+      { text: "DUMMY ANSWER 068-B", points: 80 },
+      { text: "DUMMY ANSWER 068-C", points: 60 },
+      { text: "DUMMY ANSWER 068-D", points: 40 },
+      { text: "DUMMY ANSWER 068-E", points: 30 },
+      { text: "DUMMY ANSWER 068-F", points: 20 },
+      { text: "DUMMY ANSWER 068-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 069 ----------
+  {
+    question: "DUMMY QUESTION 069",
+    answers: [
+      { text: "DUMMY ANSWER 069-A", points: 100 },
+      { text: "DUMMY ANSWER 069-B", points: 80 },
+      { text: "DUMMY ANSWER 069-C", points: 60 },
+      { text: "DUMMY ANSWER 069-D", points: 40 },
+      { text: "DUMMY ANSWER 069-E", points: 30 },
+      { text: "DUMMY ANSWER 069-F", points: 20 },
+      { text: "DUMMY ANSWER 069-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 070 ----------
+  {
+    question: "DUMMY QUESTION 070",
+    answers: [
+      { text: "DUMMY ANSWER 070-A", points: 100 },
+      { text: "DUMMY ANSWER 070-B", points: 80 },
+      { text: "DUMMY ANSWER 070-C", points: 60 },
+      { text: "DUMMY ANSWER 070-D", points: 40 },
+      { text: "DUMMY ANSWER 070-E", points: 30 },
+      { text: "DUMMY ANSWER 070-F", points: 20 },
+      { text: "DUMMY ANSWER 070-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 071 ----------
+  {
+    question: "DUMMY QUESTION 071",
+    answers: [
+      { text: "DUMMY ANSWER 071-A", points: 100 },
+      { text: "DUMMY ANSWER 071-B", points: 80 },
+      { text: "DUMMY ANSWER 071-C", points: 60 },
+      { text: "DUMMY ANSWER 071-D", points: 40 },
+      { text: "DUMMY ANSWER 071-E", points: 30 },
+      { text: "DUMMY ANSWER 071-F", points: 20 },
+      { text: "DUMMY ANSWER 071-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 072 ----------
+  {
+    question: "DUMMY QUESTION 072",
+    answers: [
+      { text: "DUMMY ANSWER 072-A", points: 100 },
+      { text: "DUMMY ANSWER 072-B", points: 80 },
+      { text: "DUMMY ANSWER 072-C", points: 60 },
+      { text: "DUMMY ANSWER 072-D", points: 40 },
+      { text: "DUMMY ANSWER 072-E", points: 30 },
+      { text: "DUMMY ANSWER 072-F", points: 20 },
+      { text: "DUMMY ANSWER 072-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 073 ----------
+  {
+    question: "DUMMY QUESTION 073",
+    answers: [
+      { text: "DUMMY ANSWER 073-A", points: 100 },
+      { text: "DUMMY ANSWER 073-B", points: 80 },
+      { text: "DUMMY ANSWER 073-C", points: 60 },
+      { text: "DUMMY ANSWER 073-D", points: 40 },
+      { text: "DUMMY ANSWER 073-E", points: 30 },
+      { text: "DUMMY ANSWER 073-F", points: 20 },
+      { text: "DUMMY ANSWER 073-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 074 ----------
+  {
+    question: "DUMMY QUESTION 074",
+    answers: [
+      { text: "DUMMY ANSWER 074-A", points: 100 },
+      { text: "DUMMY ANSWER 074-B", points: 80 },
+      { text: "DUMMY ANSWER 074-C", points: 60 },
+      { text: "DUMMY ANSWER 074-D", points: 40 },
+      { text: "DUMMY ANSWER 074-E", points: 30 },
+      { text: "DUMMY ANSWER 074-F", points: 20 },
+      { text: "DUMMY ANSWER 074-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 075 ----------
+  {
+    question: "DUMMY QUESTION 075",
+    answers: [
+      { text: "DUMMY ANSWER 075-A", points: 100 },
+      { text: "DUMMY ANSWER 075-B", points: 80 },
+      { text: "DUMMY ANSWER 075-C", points: 60 },
+      { text: "DUMMY ANSWER 075-D", points: 40 },
+      { text: "DUMMY ANSWER 075-E", points: 30 },
+      { text: "DUMMY ANSWER 075-F", points: 20 },
+      { text: "DUMMY ANSWER 075-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 076 ----------
+  {
+    question: "DUMMY QUESTION 076",
+    answers: [
+      { text: "DUMMY ANSWER 076-A", points: 100 },
+      { text: "DUMMY ANSWER 076-B", points: 80 },
+      { text: "DUMMY ANSWER 076-C", points: 60 },
+      { text: "DUMMY ANSWER 076-D", points: 40 },
+      { text: "DUMMY ANSWER 076-E", points: 30 },
+      { text: "DUMMY ANSWER 076-F", points: 20 },
+      { text: "DUMMY ANSWER 076-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 077 ----------
+  {
+    question: "DUMMY QUESTION 077",
+    answers: [
+      { text: "DUMMY ANSWER 077-A", points: 100 },
+      { text: "DUMMY ANSWER 077-B", points: 80 },
+      { text: "DUMMY ANSWER 077-C", points: 60 },
+      { text: "DUMMY ANSWER 077-D", points: 40 },
+      { text: "DUMMY ANSWER 077-E", points: 30 },
+      { text: "DUMMY ANSWER 077-F", points: 20 },
+      { text: "DUMMY ANSWER 077-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 078 ----------
+  {
+    question: "DUMMY QUESTION 078",
+    answers: [
+      { text: "DUMMY ANSWER 078-A", points: 100 },
+      { text: "DUMMY ANSWER 078-B", points: 80 },
+      { text: "DUMMY ANSWER 078-C", points: 60 },
+      { text: "DUMMY ANSWER 078-D", points: 40 },
+      { text: "DUMMY ANSWER 078-E", points: 30 },
+      { text: "DUMMY ANSWER 078-F", points: 20 },
+      { text: "DUMMY ANSWER 078-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 079 ----------
+  {
+    question: "DUMMY QUESTION 079",
+    answers: [
+      { text: "DUMMY ANSWER 079-A", points: 100 },
+      { text: "DUMMY ANSWER 079-B", points: 80 },
+      { text: "DUMMY ANSWER 079-C", points: 60 },
+      { text: "DUMMY ANSWER 079-D", points: 40 },
+      { text: "DUMMY ANSWER 079-E", points: 30 },
+      { text: "DUMMY ANSWER 079-F", points: 20 },
+      { text: "DUMMY ANSWER 079-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 080 ----------
+  {
+    question: "DUMMY QUESTION 080",
+    answers: [
+      { text: "DUMMY ANSWER 080-A", points: 100 },
+      { text: "DUMMY ANSWER 080-B", points: 80 },
+      { text: "DUMMY ANSWER 080-C", points: 60 },
+      { text: "DUMMY ANSWER 080-D", points: 40 },
+      { text: "DUMMY ANSWER 080-E", points: 30 },
+      { text: "DUMMY ANSWER 080-F", points: 20 },
+      { text: "DUMMY ANSWER 080-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 081 ----------
+  {
+    question: "DUMMY QUESTION 081",
+    answers: [
+      { text: "DUMMY ANSWER 081-A", points: 100 },
+      { text: "DUMMY ANSWER 081-B", points: 80 },
+      { text: "DUMMY ANSWER 081-C", points: 60 },
+      { text: "DUMMY ANSWER 081-D", points: 40 },
+      { text: "DUMMY ANSWER 081-E", points: 30 },
+      { text: "DUMMY ANSWER 081-F", points: 20 },
+      { text: "DUMMY ANSWER 081-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 082 ----------
+  {
+    question: "DUMMY QUESTION 082",
+    answers: [
+      { text: "DUMMY ANSWER 082-A", points: 100 },
+      { text: "DUMMY ANSWER 082-B", points: 80 },
+      { text: "DUMMY ANSWER 082-C", points: 60 },
+      { text: "DUMMY ANSWER 082-D", points: 40 },
+      { text: "DUMMY ANSWER 082-E", points: 30 },
+      { text: "DUMMY ANSWER 082-F", points: 20 },
+      { text: "DUMMY ANSWER 082-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 083 ----------
+  {
+    question: "DUMMY QUESTION 083",
+    answers: [
+      { text: "DUMMY ANSWER 083-A", points: 100 },
+      { text: "DUMMY ANSWER 083-B", points: 80 },
+      { text: "DUMMY ANSWER 083-C", points: 60 },
+      { text: "DUMMY ANSWER 083-D", points: 40 },
+      { text: "DUMMY ANSWER 083-E", points: 30 },
+      { text: "DUMMY ANSWER 083-F", points: 20 },
+      { text: "DUMMY ANSWER 083-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 084 ----------
+  {
+    question: "DUMMY QUESTION 084",
+    answers: [
+      { text: "DUMMY ANSWER 084-A", points: 100 },
+      { text: "DUMMY ANSWER 084-B", points: 80 },
+      { text: "DUMMY ANSWER 084-C", points: 60 },
+      { text: "DUMMY ANSWER 084-D", points: 40 },
+      { text: "DUMMY ANSWER 084-E", points: 30 },
+      { text: "DUMMY ANSWER 084-F", points: 20 },
+      { text: "DUMMY ANSWER 084-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 085 ----------
+  {
+    question: "DUMMY QUESTION 085",
+    answers: [
+      { text: "DUMMY ANSWER 085-A", points: 100 },
+      { text: "DUMMY ANSWER 085-B", points: 80 },
+      { text: "DUMMY ANSWER 085-C", points: 60 },
+      { text: "DUMMY ANSWER 085-D", points: 40 },
+      { text: "DUMMY ANSWER 085-E", points: 30 },
+      { text: "DUMMY ANSWER 085-F", points: 20 },
+      { text: "DUMMY ANSWER 085-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 086 ----------
+  {
+    question: "DUMMY QUESTION 086",
+    answers: [
+      { text: "DUMMY ANSWER 086-A", points: 100 },
+      { text: "DUMMY ANSWER 086-B", points: 80 },
+      { text: "DUMMY ANSWER 086-C", points: 60 },
+      { text: "DUMMY ANSWER 086-D", points: 40 },
+      { text: "DUMMY ANSWER 086-E", points: 30 },
+      { text: "DUMMY ANSWER 086-F", points: 20 },
+      { text: "DUMMY ANSWER 086-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 087 ----------
+  {
+    question: "DUMMY QUESTION 087",
+    answers: [
+      { text: "DUMMY ANSWER 087-A", points: 100 },
+      { text: "DUMMY ANSWER 087-B", points: 80 },
+      { text: "DUMMY ANSWER 087-C", points: 60 },
+      { text: "DUMMY ANSWER 087-D", points: 40 },
+      { text: "DUMMY ANSWER 087-E", points: 30 },
+      { text: "DUMMY ANSWER 087-F", points: 20 },
+      { text: "DUMMY ANSWER 087-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 088 ----------
+  {
+    question: "DUMMY QUESTION 088",
+    answers: [
+      { text: "DUMMY ANSWER 088-A", points: 100 },
+      { text: "DUMMY ANSWER 088-B", points: 80 },
+      { text: "DUMMY ANSWER 088-C", points: 60 },
+      { text: "DUMMY ANSWER 088-D", points: 40 },
+      { text: "DUMMY ANSWER 088-E", points: 30 },
+      { text: "DUMMY ANSWER 088-F", points: 20 },
+      { text: "DUMMY ANSWER 088-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 089 ----------
+  {
+    question: "DUMMY QUESTION 089",
+    answers: [
+      { text: "DUMMY ANSWER 089-A", points: 100 },
+      { text: "DUMMY ANSWER 089-B", points: 80 },
+      { text: "DUMMY ANSWER 089-C", points: 60 },
+      { text: "DUMMY ANSWER 089-D", points: 40 },
+      { text: "DUMMY ANSWER 089-E", points: 30 },
+      { text: "DUMMY ANSWER 089-F", points: 20 },
+      { text: "DUMMY ANSWER 089-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 090 ----------
+  {
+    question: "DUMMY QUESTION 090",
+    answers: [
+      { text: "DUMMY ANSWER 090-A", points: 100 },
+      { text: "DUMMY ANSWER 090-B", points: 80 },
+      { text: "DUMMY ANSWER 090-C", points: 60 },
+      { text: "DUMMY ANSWER 090-D", points: 40 },
+      { text: "DUMMY ANSWER 090-E", points: 30 },
+      { text: "DUMMY ANSWER 090-F", points: 20 },
+      { text: "DUMMY ANSWER 090-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 091 ----------
+  {
+    question: "DUMMY QUESTION 091",
+    answers: [
+      { text: "DUMMY ANSWER 091-A", points: 100 },
+      { text: "DUMMY ANSWER 091-B", points: 80 },
+      { text: "DUMMY ANSWER 091-C", points: 60 },
+      { text: "DUMMY ANSWER 091-D", points: 40 },
+      { text: "DUMMY ANSWER 091-E", points: 30 },
+      { text: "DUMMY ANSWER 091-F", points: 20 },
+      { text: "DUMMY ANSWER 091-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 092 ----------
+  {
+    question: "DUMMY QUESTION 092",
+    answers: [
+      { text: "DUMMY ANSWER 092-A", points: 100 },
+      { text: "DUMMY ANSWER 092-B", points: 80 },
+      { text: "DUMMY ANSWER 092-C", points: 60 },
+      { text: "DUMMY ANSWER 092-D", points: 40 },
+      { text: "DUMMY ANSWER 092-E", points: 30 },
+      { text: "DUMMY ANSWER 092-F", points: 20 },
+      { text: "DUMMY ANSWER 092-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 093 ----------
+  {
+    question: "DUMMY QUESTION 093",
+    answers: [
+      { text: "DUMMY ANSWER 093-A", points: 100 },
+      { text: "DUMMY ANSWER 093-B", points: 80 },
+      { text: "DUMMY ANSWER 093-C", points: 60 },
+      { text: "DUMMY ANSWER 093-D", points: 40 },
+      { text: "DUMMY ANSWER 093-E", points: 30 },
+      { text: "DUMMY ANSWER 093-F", points: 20 },
+      { text: "DUMMY ANSWER 093-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 094 ----------
+  {
+    question: "DUMMY QUESTION 094",
+    answers: [
+      { text: "DUMMY ANSWER 094-A", points: 100 },
+      { text: "DUMMY ANSWER 094-B", points: 80 },
+      { text: "DUMMY ANSWER 094-C", points: 60 },
+      { text: "DUMMY ANSWER 094-D", points: 40 },
+      { text: "DUMMY ANSWER 094-E", points: 30 },
+      { text: "DUMMY ANSWER 094-F", points: 20 },
+      { text: "DUMMY ANSWER 094-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 095 ----------
+  {
+    question: "DUMMY QUESTION 095",
+    answers: [
+      { text: "DUMMY ANSWER 095-A", points: 100 },
+      { text: "DUMMY ANSWER 095-B", points: 80 },
+      { text: "DUMMY ANSWER 095-C", points: 60 },
+      { text: "DUMMY ANSWER 095-D", points: 40 },
+      { text: "DUMMY ANSWER 095-E", points: 30 },
+      { text: "DUMMY ANSWER 095-F", points: 20 },
+      { text: "DUMMY ANSWER 095-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 096 ----------
+  {
+    question: "DUMMY QUESTION 096",
+    answers: [
+      { text: "DUMMY ANSWER 096-A", points: 100 },
+      { text: "DUMMY ANSWER 096-B", points: 80 },
+      { text: "DUMMY ANSWER 096-C", points: 60 },
+      { text: "DUMMY ANSWER 096-D", points: 40 },
+      { text: "DUMMY ANSWER 096-E", points: 30 },
+      { text: "DUMMY ANSWER 096-F", points: 20 },
+      { text: "DUMMY ANSWER 096-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 097 ----------
+  {
+    question: "DUMMY QUESTION 097",
+    answers: [
+      { text: "DUMMY ANSWER 097-A", points: 100 },
+      { text: "DUMMY ANSWER 097-B", points: 80 },
+      { text: "DUMMY ANSWER 097-C", points: 60 },
+      { text: "DUMMY ANSWER 097-D", points: 40 },
+      { text: "DUMMY ANSWER 097-E", points: 30 },
+      { text: "DUMMY ANSWER 097-F", points: 20 },
+      { text: "DUMMY ANSWER 097-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 098 ----------
+  {
+    question: "DUMMY QUESTION 098",
+    answers: [
+      { text: "DUMMY ANSWER 098-A", points: 100 },
+      { text: "DUMMY ANSWER 098-B", points: 80 },
+      { text: "DUMMY ANSWER 098-C", points: 60 },
+      { text: "DUMMY ANSWER 098-D", points: 40 },
+      { text: "DUMMY ANSWER 098-E", points: 30 },
+      { text: "DUMMY ANSWER 098-F", points: 20 },
+      { text: "DUMMY ANSWER 098-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 099 ----------
+  {
+    question: "DUMMY QUESTION 099",
+    answers: [
+      { text: "DUMMY ANSWER 099-A", points: 100 },
+      { text: "DUMMY ANSWER 099-B", points: 80 },
+      { text: "DUMMY ANSWER 099-C", points: 60 },
+      { text: "DUMMY ANSWER 099-D", points: 40 },
+      { text: "DUMMY ANSWER 099-E", points: 30 },
+      { text: "DUMMY ANSWER 099-F", points: 20 },
+      { text: "DUMMY ANSWER 099-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 100 ----------
+  {
+    question: "DUMMY QUESTION 100",
+    answers: [
+      { text: "DUMMY ANSWER 100-A", points: 100 },
+      { text: "DUMMY ANSWER 100-B", points: 80 },
+      { text: "DUMMY ANSWER 100-C", points: 60 },
+      { text: "DUMMY ANSWER 100-D", points: 40 },
+      { text: "DUMMY ANSWER 100-E", points: 30 },
+      { text: "DUMMY ANSWER 100-F", points: 20 },
+      { text: "DUMMY ANSWER 100-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 101 ----------
+  {
+    question: "DUMMY QUESTION 101",
+    answers: [
+      { text: "DUMMY ANSWER 101-A", points: 100 },
+      { text: "DUMMY ANSWER 101-B", points: 80 },
+      { text: "DUMMY ANSWER 101-C", points: 60 },
+      { text: "DUMMY ANSWER 101-D", points: 40 },
+      { text: "DUMMY ANSWER 101-E", points: 30 },
+      { text: "DUMMY ANSWER 101-F", points: 20 },
+      { text: "DUMMY ANSWER 101-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 102 ----------
+  {
+    question: "DUMMY QUESTION 102",
+    answers: [
+      { text: "DUMMY ANSWER 102-A", points: 100 },
+      { text: "DUMMY ANSWER 102-B", points: 80 },
+      { text: "DUMMY ANSWER 102-C", points: 60 },
+      { text: "DUMMY ANSWER 102-D", points: 40 },
+      { text: "DUMMY ANSWER 102-E", points: 30 },
+      { text: "DUMMY ANSWER 102-F", points: 20 },
+      { text: "DUMMY ANSWER 102-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 103 ----------
+  {
+    question: "DUMMY QUESTION 103",
+    answers: [
+      { text: "DUMMY ANSWER 103-A", points: 100 },
+      { text: "DUMMY ANSWER 103-B", points: 80 },
+      { text: "DUMMY ANSWER 103-C", points: 60 },
+      { text: "DUMMY ANSWER 103-D", points: 40 },
+      { text: "DUMMY ANSWER 103-E", points: 30 },
+      { text: "DUMMY ANSWER 103-F", points: 20 },
+      { text: "DUMMY ANSWER 103-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 104 ----------
+  {
+    question: "DUMMY QUESTION 104",
+    answers: [
+      { text: "DUMMY ANSWER 104-A", points: 100 },
+      { text: "DUMMY ANSWER 104-B", points: 80 },
+      { text: "DUMMY ANSWER 104-C", points: 60 },
+      { text: "DUMMY ANSWER 104-D", points: 40 },
+      { text: "DUMMY ANSWER 104-E", points: 30 },
+      { text: "DUMMY ANSWER 104-F", points: 20 },
+      { text: "DUMMY ANSWER 104-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 105 ----------
+  {
+    question: "DUMMY QUESTION 105",
+    answers: [
+      { text: "DUMMY ANSWER 105-A", points: 100 },
+      { text: "DUMMY ANSWER 105-B", points: 80 },
+      { text: "DUMMY ANSWER 105-C", points: 60 },
+      { text: "DUMMY ANSWER 105-D", points: 40 },
+      { text: "DUMMY ANSWER 105-E", points: 30 },
+      { text: "DUMMY ANSWER 105-F", points: 20 },
+      { text: "DUMMY ANSWER 105-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 106 ----------
+  {
+    question: "DUMMY QUESTION 106",
+    answers: [
+      { text: "DUMMY ANSWER 106-A", points: 100 },
+      { text: "DUMMY ANSWER 106-B", points: 80 },
+      { text: "DUMMY ANSWER 106-C", points: 60 },
+      { text: "DUMMY ANSWER 106-D", points: 40 },
+      { text: "DUMMY ANSWER 106-E", points: 30 },
+      { text: "DUMMY ANSWER 106-F", points: 20 },
+      { text: "DUMMY ANSWER 106-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 107 ----------
+  {
+    question: "DUMMY QUESTION 107",
+    answers: [
+      { text: "DUMMY ANSWER 107-A", points: 100 },
+      { text: "DUMMY ANSWER 107-B", points: 80 },
+      { text: "DUMMY ANSWER 107-C", points: 60 },
+      { text: "DUMMY ANSWER 107-D", points: 40 },
+      { text: "DUMMY ANSWER 107-E", points: 30 },
+      { text: "DUMMY ANSWER 107-F", points: 20 },
+      { text: "DUMMY ANSWER 107-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 108 ----------
+  {
+    question: "DUMMY QUESTION 108",
+    answers: [
+      { text: "DUMMY ANSWER 108-A", points: 100 },
+      { text: "DUMMY ANSWER 108-B", points: 80 },
+      { text: "DUMMY ANSWER 108-C", points: 60 },
+      { text: "DUMMY ANSWER 108-D", points: 40 },
+      { text: "DUMMY ANSWER 108-E", points: 30 },
+      { text: "DUMMY ANSWER 108-F", points: 20 },
+      { text: "DUMMY ANSWER 108-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 109 ----------
+  {
+    question: "DUMMY QUESTION 109",
+    answers: [
+      { text: "DUMMY ANSWER 109-A", points: 100 },
+      { text: "DUMMY ANSWER 109-B", points: 80 },
+      { text: "DUMMY ANSWER 109-C", points: 60 },
+      { text: "DUMMY ANSWER 109-D", points: 40 },
+      { text: "DUMMY ANSWER 109-E", points: 30 },
+      { text: "DUMMY ANSWER 109-F", points: 20 },
+      { text: "DUMMY ANSWER 109-G", points: 10 }
+    ]
+  },
+
+  // ---------- Question 110 ----------
+  {
+    question: "DUMMY QUESTION 110",
+    answers: [
+      { text: "DUMMY ANSWER 110-A", points: 100 },
+      { text: "DUMMY ANSWER 110-B", points: 80 },
+      { text: "DUMMY ANSWER 110-C", points: 60 },
+      { text: "DUMMY ANSWER 110-D", points: 40 },
+      { text: "DUMMY ANSWER 110-E", points: 30 },
+      { text: "DUMMY ANSWER 110-F", points: 20 },
+      { text: "DUMMY ANSWER 110-G", points: 10 }
+    ]
+  }
+
+];
+
+// ==================================================
+// BANK SOAL BABAK 3 - BONUS (terpisah dari bank utama)
+// TODO (PANITIA): jumlah soal & jumlah jawaban Bonus belum ditentukan
+// (Juklak hanya menyebut 5 pertanyaan cepat, 20 detik). Data ini sementara.
+// ==================================================
+const bonusQuestions = [
+
+  // ---------- Bonus 1 ----------
+  {
+    question: "DUMMY BONUS QUESTION 1",
+    answers: [
+      { text: "DUMMY BONUS ANSWER 1-A", points: 100 },
+      { text: "DUMMY BONUS ANSWER 1-B", points: 80 },
+      { text: "DUMMY BONUS ANSWER 1-C", points: 60 },
+      { text: "DUMMY BONUS ANSWER 1-D", points: 40 },
+      { text: "DUMMY BONUS ANSWER 1-E", points: 30 }
+    ]
+  },
+
+  // ---------- Bonus 2 ----------
+  {
+    question: "DUMMY BONUS QUESTION 2",
+    answers: [
+      { text: "DUMMY BONUS ANSWER 2-A", points: 100 },
+      { text: "DUMMY BONUS ANSWER 2-B", points: 80 },
+      { text: "DUMMY BONUS ANSWER 2-C", points: 60 },
+      { text: "DUMMY BONUS ANSWER 2-D", points: 40 },
+      { text: "DUMMY BONUS ANSWER 2-E", points: 30 }
+    ]
+  },
+
+  // ---------- Bonus 3 ----------
+  {
+    question: "DUMMY BONUS QUESTION 3",
+    answers: [
+      { text: "DUMMY BONUS ANSWER 3-A", points: 100 },
+      { text: "DUMMY BONUS ANSWER 3-B", points: 80 },
+      { text: "DUMMY BONUS ANSWER 3-C", points: 60 },
+      { text: "DUMMY BONUS ANSWER 3-D", points: 40 },
+      { text: "DUMMY BONUS ANSWER 3-E", points: 30 }
+    ]
+  },
+
+  // ---------- Bonus 4 ----------
+  {
+    question: "DUMMY BONUS QUESTION 4",
+    answers: [
+      { text: "DUMMY BONUS ANSWER 4-A", points: 100 },
+      { text: "DUMMY BONUS ANSWER 4-B", points: 80 },
+      { text: "DUMMY BONUS ANSWER 4-C", points: 60 },
+      { text: "DUMMY BONUS ANSWER 4-D", points: 40 },
+      { text: "DUMMY BONUS ANSWER 4-E", points: 30 }
+    ]
+  },
+
+  // ---------- Bonus 5 ----------
+  {
+    question: "DUMMY BONUS QUESTION 5",
+    answers: [
+      { text: "DUMMY BONUS ANSWER 5-A", points: 100 },
+      { text: "DUMMY BONUS ANSWER 5-B", points: 80 },
+      { text: "DUMMY BONUS ANSWER 5-C", points: 60 },
+      { text: "DUMMY BONUS ANSWER 5-D", points: 40 },
+      { text: "DUMMY BONUS ANSWER 5-E", points: 30 }
+    ]
+  }
+
+];
+</script>
+
+<!-- >> 3. CSS ============================================================ -->
+<style>
+:root{--bg:#0b1f8f;--bg2:#050c4a;--gold:#ffc82e;--gold2:#e09a00;--red:#ff3b3b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#fff;background:radial-gradient(circle at 50% 20%,#2b4df0,var(--bg) 45%,var(--bg2));display:flex;flex-direction:column;overflow-x:hidden}
+
+/* --- header --- */
+header{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 12px}
+header img{height:84px;border-radius:50%;box-shadow:0 0 18px rgba(255,200,46,.6)}
+header h1{font-size:clamp(20px,3vw,36px);letter-spacing:1px}
+header p{color:var(--gold);font-weight:700}
+#idx{margin-left:auto;background:var(--gold);color:#222;font-weight:800;padding:6px 14px;border-radius:20px}
+main{flex:1;display:grid;grid-template-columns:minmax(150px,1fr) 3fr minmax(150px,1fr);gap:14px;padding:6px 14px}
+
+/* --- panel tim --- */
+.team{background:rgba(0,0,0,.35);border:3px solid transparent;border-radius:16px;padding:12px;text-align:center;align-self:start;transition:.3s}
+.team.on{border-color:var(--gold);box-shadow:0 0 28px var(--gold);background:rgba(255,200,46,.15)}
+.team h2{font-size:22px}
+.score{font-size:clamp(44px,6vw,84px);font-weight:900;color:var(--gold);position:relative}
+.strikes{font-size:34px;min-height:44px;letter-spacing:4px}
+.strikes span{opacity:.2}.strikes span.x{opacity:1}
+.warn{color:var(--red);font-weight:800;min-height:24px}
+.plus{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:26px;color:#7dff9a;white-space:nowrap;animation:up 1.4s forwards;pointer-events:none}
+@keyframes up{to{top:-60px;opacity:0}}
+
+/* --- pertanyaan --- */
+#q{font-size:clamp(20px,2.8vw,36px);font-weight:800;text-align:center;background:linear-gradient(var(--gold),var(--gold2));color:#1a1a1a;padding:14px 18px;border-radius:14px;margin-bottom:12px}
+
+#status{min-height:1.4em;text-align:center;color:var(--gold);font-weight:800;margin:-4px 0 8px}
+/* --- papan gaya TV: bingkai gelap + lampu + kapsul biru + bulatan merah --- */
+.papan{background:#04082e;border:8px dotted #ffd86b;border-radius:28px;padding:16px 18px;animation:lampu 1.2s steps(2) infinite}
+@keyframes lampu{50%{border-color:#fff3c4;box-shadow:0 0 22px rgba(255,216,107,.55)}}
+.ans{height:clamp(40px,6.3vh,62px);margin-bottom:8px;perspective:900px}
+.in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.ans.open .in{transform:rotateX(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:999px;display:flex;align-items:center;gap:14px;padding:0 8px;font-size:clamp(18px,2.4vw,30px);font-weight:800;text-transform:uppercase;border:2px solid #cfd8ff;background:linear-gradient(#3347c9,#0a1470 55%,#18298f);box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.b{transform:rotateX(180deg)}
+.b span{flex:1;text-align:left}
+.ans.miss .b{filter:grayscale(.6) brightness(.8)}
+.dot{flex:none;height:calc(100% - 8px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:.9em;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d1180b 55%,#7a0500);border:2px solid #ffb3a8;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.f .dot{margin-right:auto}
+.total{width:fit-content;margin:4px auto 0;padding:4px 36px;border-radius:999px;border:2px solid #cfd8ff;background:linear-gradient(#3347c9,#0a1470);font-size:clamp(20px,2.6vw,32px);font-weight:900}
+
+/* --- kontrol guru --- */
+#ctl{background:rgba(0,0,0,.55);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#ctl input,#ctl select{font-size:18px;padding:9px 12px;border-radius:8px;border:2px solid var(--gold);min-width:0}
+#inp{flex:1 1 220px;max-width:340px}
+button{font:inherit;font-weight:800;padding:10px 14px;border:0;border-radius:8px;cursor:pointer;color:#fff;background:#2f55ff}
+button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{outline:3px solid #fff}
+.g{background:#1ea84b}.r{background:#d92b2b}.y{background:var(--gold);color:#222}.p{background:#6a3fd1}
+
+/* --- overlay ❌ (dihapus lewat JS setelah animasi selesai) --- */
+#ov{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:20;font-size:min(60vw,60vh);text-shadow:0 0 40px #000;opacity:0}
+#ov.show{display:grid;animation:pop .9s forwards}
+@keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(1.1);opacity:0}}
+
+/* --- layar kemenangan --- */
+#modal{position:fixed;inset:0;background:rgba(0,0,20,.88);display:none;place-items:center;z-index:30;text-align:center}
+#modal.show{display:grid}
+#modal>div{position:relative;z-index:2;background:linear-gradient(#1536d6,#08136b);border:4px solid var(--gold);border-radius:22px;padding:30px 40px;max-width:92vw}
+#modal h2{font-size:clamp(28px,5vw,60px);color:var(--gold);margin:10px 0}
+#modal .row{display:flex;gap:30px;justify-content:center;font-size:clamp(18px,3vw,32px);margin:10px 0}
+#fw{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+@media(max-width:800px){main{grid-template-columns:1fr 1fr}.board{grid-column:1/3;order:-1}header img{height:56px}}
+@media(prefers-reduced-motion:reduce){.in{transition:none}.papan{animation:none}}
+</style></head>
+
+<!-- >> 4. HTML =========================================================== -->
+<body>
+<header><img src="data:image/jpeg;base64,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" alt="Logo Family 100"><div><h1 id="judul"></h1><p id="subjudul"></p></div><div id="idx"></div></header>
+<main>
+  <section class="team" id="t0"><h2 contenteditable="true"></h2><div class="score" id="s0">0</div><div class="strikes" id="x0"></div><div class="warn" id="w0"></div></section>
+  <section class="board"><div id="q"></div><div id="status" role="status"></div><div class="papan"><div id="list"></div><div class="total" id="tot">0</div></div></section>
+  <section class="team" id="t1"><h2 contenteditable="true"></h2><div class="score" id="s1">0</div><div class="strikes" id="x1"></div><div class="warn" id="w1"></div></section>
+</main>
+<div id="ctl">
+  <input id="inp" placeholder="Ketik jawaban peserta lalu Enter" autocomplete="off" aria-label="Jawaban peserta">
+  <button class="g" onclick="cek()">Cek Jawaban</button>
+  <select id="man" aria-label="Pilih nomor survei"></select>
+  <button class="g" onclick="manual()">Benar (Manual)</button>
+  <button class="r" onclick="salah()">Salah ❌</button>
+  <button class="y" onclick="gantiTim()">Ganti Tim</button>
+  <button onclick="resetX()">Reset ❌</button>
+  <button class="p" onclick="bukaSemua()">Buka Semua Jawaban</button>
+  <button class="g" id="nx" onclick="berikutnya()">Soal Berikutnya</button>
+  <button class="r" onclick="if(confirm('Ulangi game dari awal?'))mulai()">Reset Game</button>
+</div>
+<div id="ov">❌</div>
+<div id="modal"><canvas id="fw"></canvas><div><img src="data:image/jpeg;base64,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" alt="" style="height:90px;border-radius:50%"><h2 id="mt"></h2><div class="row"><span id="m0"></span><span id="m1"></span></div><div id="mtot"></div><br><button class="y" onclick="mulai()">Main Lagi</button> <button onclick="tutupModal()">Tutup</button></div></div>
+
+<!-- >> 5. MESIN GAME ===================================================== -->
+<script>
+const $ = id => document.getElementById(id);
+const MAX = PENGATURAN.maxSalah;
+// Validasi bank soal (peringatan muncul di console browser, tekan F12)
+if (questionBank.length !== 110) console.warn(`Bank soal berisi ${questionBank.length} soal, seharusnya 110`);
+questionBank.forEach((s, n) => {
+  if (!s.answers || s.answers.length !== 7) console.warn(`Question ${String(n+1).padStart(3,'0')} harus punya 7 jawaban`);
+  (s.answers||[]).forEach((a, i) => { if (typeof a.points !== 'number') console.warn(`Question ${n+1} jawaban ${i+1}: points harus angka`); });
+});
+// Urutan main = gabungan soal semua babak (lihat PENGATURAN.babak)
+const URUTAN = [];
+PENGATURAN.babak.forEach((B, bi) => B.soal.forEach(n => {
+  if (!questionBank[n-1]) console.warn(`Babak "${B.nama}": soal ${n} tidak ada`); else URUTAN.push({b: bi, s: questionBank[n-1]}); }));
+let no, skor, skorB, salahCount, aktif, pemain, curi, selesaiRonde, bank, terbuka;
+
+/* ---- suara (Web Audio) ---- */
+let ac;
+function nada(f, t0, d, tipe, v){ ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = tipe||'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(v||.2, ac.currentTime+t0); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+t0+d);
+  o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+t0); o.stop(ac.currentTime+t0+d); }
+const suaraBenar  = () => [880,1175,1568].forEach((f,i) => nada(f,i*.1,.4,'triangle'));
+const suaraSalah  = () => { nada(110,0,.7,'sawtooth',.3); nada(82,0,.7,'square',.2); };
+const suaraMenang = () => [523,659,784,1047,784,1047,1319].forEach((f,i) => nada(f,i*.18,.35,'square',.15));
+
+/* ---- alur game ---- */
+const nama = t => $('t'+t).querySelector('h2').textContent;
+const status = t => $('status').textContent = t;
+function mulai(){ no = 0; skor = [0,0]; skorB = PENGATURAN.babak.map(() => [0,0]); aktif = 0; tutupModal(); muat(); }
+function tambah(t, n){ skor[t] += n; skorB[URUTAN[no].b][t] += n; }   // skor total + skor per babak
+function muat(){
+  const u = URUTAN[no], s = u.s;
+  salahCount = [0,0]; terbuka = s.answers.map(() => 0); bank = 0; curi = false; selesaiRonde = false; pemain = aktif;
+  $('idx').textContent = `${PENGATURAN.babak[u.b].nama} · Soal ${no+1} dari ${URUTAN.length}`; $('q').textContent = s.question;
+  status('Rebutan: tentukan tim yang bermain (tombol Ganti Tim).');
+  $('list').innerHTML = s.answers.map((j,i) => `<div class="ans" id="a${i}"><div class="in">
+    <div class="f"><span class="dot">${i+1}</span></div>
+    <div class="b"><span class="dot">${j.points}</span><span>${j.text}</span></div></div></div>`).join('');
+  $('man').innerHTML = s.answers.map((_,i) => `<option value="${i}">Survei ${i+1}</option>`).join('');
+  $('nx').textContent = no === URUTAN.length-1 ? 'Selesai / Hasil Akhir' : 'Soal Berikutnya';
+  tampil(); $('inp').value = ''; $('inp').focus();
+}
+function tampil(){
+  [0,1].forEach(t => {
+    $('s'+t).firstChild.nodeValue = skor[t];
+    $('x'+t).innerHTML = Array.from({length: MAX}, (_,i) => `<span class="${i<salahCount[t]?'x':''}">❌</span>`).join('');
+    $('w'+t).textContent = salahCount[t] >= MAX ? 'Giliran tim habis!' : '';
+    $('t'+t).classList.toggle('on', aktif === t);
+  });
+  $('tot').textContent = bank;   // poin babak berjalan (milik tim yang bermain)
+}
+
+/* ---- pencocokan jawaban ---- */
+const bersih = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){ const d=[]; for(let i=0;i<=a.length;i++) d[i]=[i]; for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length]; }
+function cari(teks){
+  const s = bersih(teks); if(!s) return -1;
+  const jaw = URUTAN[no].s.answers;
+  if(/^[1-9]$/.test(s) && +s <= jaw.length) return +s-1;   // ketik angka = buka nomor itu
+  const kata = s.split(' ');
+  for(let i=0;i<jaw.length;i++){
+    if(terbuka[i]) continue;
+    for(const k0 of (jaw[i].keywords || jaw[i].text).split(',')){
+      const k = bersih(k0); if(!k) continue;
+      if(s.includes(k) || (s.length>=4 && k.includes(s))) return i;
+      for(const w of kata) if(w.length>=5 && k.length>=5 && !k.includes(' ') && lev(w,k) <= (k.length>7?2:1)) return i;
+    }
+  }
+  return -1;
+}
+
+/* ---- aksi ---- */
+function buka(i, beriPoin, tidakTertebak){
+  const e = $('a'+i), pts = URUTAN[no].s.answers[i].points;
+  terbuka[i] = 1; e.classList.add('open'); if(tidakTertebak) e.classList.add('miss');
+  if(beriPoin){
+    let nilai = pts;
+    if(curi){                                   // PENCURIAN BERHASIL: seluruh poin babak pindah ke tim lawan
+      tambah(pemain, -bank); nilai = bank + pts; tambah(aktif, nilai); curi = false; selesaiRonde = true;
+      status(`${nama(aktif)} BERHASIL MENCURI ${nilai} POIN dari ${nama(pemain)}!`);
+    } else tambah(aktif, pts);
+    bank += pts;
+    const p = document.createElement('div'); p.className='plus'; p.textContent = `+${nilai} POIN!`;
+    $('s'+aktif).appendChild(p); setTimeout(() => p.remove(), 1500); suaraBenar();
+  }
+  if(!curi && terbuka.every(Boolean)) selesaiRonde = true;
+  tampil();
+}
+function cek(){ if(selesaiRonde) return; const i = cari($('inp').value);
+  if(i < 0) return salah();
+  if(terbuka[i]) return $('inp').select();
+  buka(i, true); $('inp').value=''; $('inp').focus(); }
+function manual(){ if(selesaiRonde) return; const i = +$('man').value; if(!terbuka[i]) buka(i, true); }
+function salah(){
+  if(selesaiRonde || (!curi && salahCount[aktif] >= MAX)) return;
+  suaraSalah(); $('inp').select();
+  if(curi){                                     // pencurian gagal: poin tetap milik tim pemain
+    curi = false; selesaiRonde = true; aktif = pemain;
+    status(`Curi gagal! ${bank} poin tetap milik ${nama(pemain)}.`);
+  } else if(++salahCount[aktif] >= MAX){        // 3 STRIKE: lempar ke lawan, 1x kesempatan mencuri
+    pemain = aktif; curi = true; aktif = 1 - aktif;
+    status(`${nama(pemain)} 3 STRIKE! ${nama(aktif)}: 1x kesempatan mencuri ${bank} poin.`);
+  }
+  tampil();
+  const o = $('ov'); o.classList.remove('show'); void o.offsetWidth; o.classList.add('show');
+  clearTimeout(salah.t); salah.t = setTimeout(() => o.classList.remove('show'), 1000);   // ❌ pasti hilang
+}
+function gantiTim(){ if(curi) return; aktif = 1-aktif; pemain = aktif; tampil(); }
+function resetX(){ salahCount = [0,0]; if(curi){ curi = false; aktif = pemain; status(''); } tampil(); }
+function bukaSemua(){ if(curi){ curi = false; aktif = pemain; } terbuka.forEach((t,i) => { if(!t) buka(i, false, true); }); selesaiRonde = true; status(''); }
+function berikutnya(){ if(no < URUTAN.length-1){ no++; muat(); } else selesai(); }
+$('inp').addEventListener('keydown', e => { if(e.key==='Enter') cek(); });
+
+/* ---- layar kemenangan + kembang api ---- */
+function selesai(){
+  // TODO (PANITIA): siapa yang lanjut ke babak berikutnya ditentukan skor BABAK 3 (BONUS), belum dibuat.
+  const n = [0,1].map(nama);
+  $('mt').textContent = skor[0]>skor[1] ? n[0]+' UNGGUL!' : skor[1]>skor[0] ? n[1]+' UNGGUL!' : 'SKOR SERI!';
+  [0,1].forEach(t => $('m'+t).textContent = `${n[t]}: ${skor[t]} (${skorB.map(b => b[t]).join(' + ')})`);
+  $('mtot').textContent = 'Akumulasi ' + PENGATURAN.babak.map(b => b.nama).join(' + ') + ' · Total poin: ' + (skor[0]+skor[1]);
+  $('modal').classList.add('show'); suaraMenang(); mulaiFW();
+}
+function tutupModal(){ $('modal').classList.remove('show'); stopFW(); }
+let fwT, P = []; const cv = $('fw'), cx = cv.getContext('2d');
+function mulaiFW(){ cv.width = innerWidth; cv.height = innerHeight; stopFW();
+  fwT = setInterval(() => { const x=Math.random()*cv.width, y=Math.random()*cv.height*.6, h=Math.random()*360;
+    for(let i=0;i<50;i++){ const a=Math.PI*2*i/50, s=2+Math.random()*4; P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,h}); } }, 500);
+  (function f(){ cx.clearRect(0,0,cv.width,cv.height); P = P.filter(p => p.l>0);
+    P.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.l--; cx.fillStyle=`hsla(${p.h},100%,60%,${p.l/60})`; cx.fillRect(p.x,p.y,4,4); });
+    if(fwT) requestAnimationFrame(f); })(); }
+function stopFW(){ clearInterval(fwT); fwT = null; P = []; }
+
+/* ---- start ---- */
+document.title = PENGATURAN.judul;
+$('judul').textContent = PENGATURAN.judul; $('subjudul').textContent = PENGATURAN.subjudul;
+[0,1].forEach(t => $('t'+t).querySelector('h2').textContent = PENGATURAN.tim[t]);
+mulai();
+</script></body></html>
